@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mash - Deja lo complicado a los profesionales</title>
+    <meta
+      name="description"
+      content="Deja lo complicado con los profesionales y quédate tú con los resultados. Agenda una llamada 1:1 y digitalizamos tu proceso."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --blue-deep: #0b1c3f;
+        --blue-accent: #1f4fff;
+        --blue-soft: #e6edff;
+        --bg-light: #f5f7fb;
+        --text-main: #0b1020;
+        --text-muted: #6b7084;
+        --radius-lg: 18px;
+        --radius-full: 999px;
+        --shadow-soft: 0 18px 45px rgba(5, 16, 58, 0.22);
+        --shadow-subtle: 0 10px 30px rgba(10, 21, 60, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        background: radial-gradient(circle at top, #122861 0, #030712 52%);
+        color: #ffffff;
+        scroll-behavior: smooth;
+      }
+
+      .page {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 28px 20px 72px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 32px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo-mark {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #050b29, #0053c7);
+        position: relative;
+        box-shadow: 0 14px 40px rgba(0, 83, 199, 0.75);
+      }
+
+      .logo-mark::before,
+      .logo-mark::after {
+        content: "";
+        position: absolute;
+        background: #ffffff;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      .logo-mark::before {
+        width: 56%;
+        height: 22%;
+        border-radius: 2px;
+      }
+
+      .logo-mark::after {
+        width: 22%;
+        height: 56%;
+        border-radius: 2px;
+      }
+
+      .logo-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .logo-name {
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        font-size: 13px;
+      }
+
+      .logo-tagline {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .nav-cta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .nav-link {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+        padding: 6px 10px;
+        border-radius: 999px;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .nav-link:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: #ffffff;
+      }
+
+      .btn-primary {
+        border: none;
+        outline: none;
+        background: linear-gradient(135deg, #1f4fff, #22c1c3);
+        color: #ffffff;
+        padding: 10px 22px;
+        border-radius: var(--radius-full);
+        font-size: 14px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        box-shadow: 0 14px 40px rgba(10, 82, 255, 0.7);
+        transform: translateY(0);
+        transition: transform 0.18s ease, box-shadow 0.18s ease,
+          background 0.18s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 18px 45px rgba(10, 82, 255, 0.9);
+      }
+
+      .btn-primary span.icon {
+        font-size: 16px;
+      }
+
+      main {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        scroll-snap-type: y mandatory;
+      }
+
+      .section-snap {
+        scroll-snap-align: start;
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        padding: 40px 0 56px;
+      }
+
+      @media (max-width: 960px) {
+        main {
+          scroll-snap-type: none;
+        }
+
+        .section-snap {
+          min-height: auto;
+          padding: 32px 0 48px;
+        }
+      }
+
+      .hero-kicker {
+        font-size: 13px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: rgba(226, 232, 255, 0.8);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+
+      h1 {
+        font-size: clamp(34px, 5vw, 52px);
+        line-height: 1.05;
+        margin: 0 0 22px;
+      }
+
+      h1 span.highlight {
+        background: linear-gradient(135deg, #ffffff, #9aaeff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-subtitle {
+        font-size: 17px;
+        color: rgba(229, 231, 235, 0.78);
+        max-width: 460px;
+        line-height: 1.5;
+        margin-bottom: 28px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .hero-secondary {
+        font-size: 13px;
+        color: rgba(229, 231, 235, 0.75);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .hero-secondary-badge {
+        padding: 2px 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 255, 0.5);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: rgba(199, 210, 254, 0.9);
+        background: rgba(15, 23, 42, 0.9);
+      }
+
+      .hero-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.05fr);
+        gap: 40px;
+        align-items: center;
+      }
+
+      @media (max-width: 960px) {
+        .hero-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .notebook-card {
+        position: relative;
+        background: radial-gradient(circle at top left, #2a3f82 0, #050819 55%);
+        border-radius: 24px;
+        padding: 20px 24px 24px;
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+        max-width: 820px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .notebook-lines {
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(
+          to bottom,
+          rgba(148, 163, 255, 0.08) 1px,
+          transparent 24px
+        );
+        background-size: 100% 25px;
+        opacity: 0.9;
+        pointer-events: none;
+      }
+
+      .notebook-inner {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+      }
+
+      .how-title {
+        font-size: 17px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      .how-question {
+        font-size: 14px;
+        color: rgba(226, 232, 255, 0.85);
+        margin-bottom: 18px;
+      }
+
+      .steps {
+        position: relative;
+        padding-left: 26px;
+      }
+
+      .steps-line {
+        position: absolute;
+        left: 10px;
+        top: 4px;
+        bottom: 4px;
+        width: 1px;
+        background-image: linear-gradient(
+          to bottom,
+          rgba(148, 163, 255, 0.6) 3px,
+          transparent 6px
+        );
+        background-size: 1px 9px;
+      }
+
+      .step {
+        position: relative;
+        margin-bottom: 18px;
+        padding: 7px 10px;
+        border-radius: 10px;
+        transition: background 0.2s ease, transform 0.2s ease,
+          box-shadow 0.2s ease;
+        cursor: default;
+      }
+
+      .step:hover {
+        background: rgba(15, 23, 42, 0.7);
+        transform: translateY(-1px);
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.65);
+      }
+
+      .step-dot {
+        position: absolute;
+        left: -18px;
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        border: 2px solid rgba(191, 219, 254, 0.9);
+        background: #030712;
+      }
+
+      .step-label {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: rgba(191, 219, 254, 0.9);
+        margin-bottom: 6px;
+      }
+
+      .step-title {
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+
+      .step-body {
+        font-size: 17px;
+        line-height: 1.5;
+        color: rgba(226, 232, 255, 0.9);
+        max-width: 620px;
+      }
+
+      .step-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      .step-tag {
+        border-radius: 8px;
+        padding: 6px 12px;
+        font-size: 13px;
+        border: 1px solid rgba(129, 140, 248, 0.7);
+        background: rgba(15, 23, 42, 0.8);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      .calendly-panel {
+        align-self: stretch;
+        background: rgba(15, 23, 42, 0.92);
+        border-radius: 22px;
+        padding: 16px 16px 10px;
+        box-shadow: var(--shadow-subtle);
+        border: 1px solid rgba(129, 140, 248, 0.65);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .calendly-heading {
+        font-size: 13px;
+        color: rgba(191, 219, 254, 0.9);
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+      }
+
+      .calendly-subcopy {
+        font-size: 13px;
+        color: rgba(226, 232, 255, 0.82);
+        margin-bottom: 4px;
+      }
+
+      .calendly-note {
+        font-size: 11px;
+        color: rgba(148, 163, 184, 0.9);
+        margin-bottom: 6px;
+      }
+
+      .calendly-inline-widget-wrapper {
+        border-radius: 16px;
+        overflow: hidden;
+        background: #ffffff;
+        min-height: 360px;
+      }
+
+      .calendly-inline-widget {
+        min-width: 100%;
+        height: 420px;
+      }
+
+      .section-center {
+        justify-content: center;
+      }
+
+      footer {
+        margin-top: 40px;
+        font-size: 11px;
+        color: rgba(148, 163, 184, 0.85);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      footer a {
+        color: rgba(191, 219, 254, 0.95);
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+      }
+
+      /* Progreso de pasos en el lateral izquierdo */
+      .step-progress {
+        position: fixed;
+        left: 18px;
+        top: 50%;
+        transform: translate(-4px, -50%);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-left: 18px;
+        z-index: 20;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+      }
+
+      .step-progress::before {
+        content: "";
+        position: absolute;
+        left: 6px;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: linear-gradient(
+          to bottom,
+          rgba(148, 163, 255, 0.4),
+          rgba(37, 99, 235, 0.9)
+        );
+        opacity: 0.7;
+      }
+
+      .step-progress.visible {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translate(0, -50%);
+      }
+
+      .step-stack {
+        position: relative;
+        padding: 20px 0 20px;
+      }
+
+      .step-stack::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        border-left: 1px dashed rgba(248, 250, 252, 0.6);
+        pointer-events: none;
+      }
+
+      .step-stack .notebook-card {
+        margin: 26px auto;
+      }
+
+      /* Posiciones verticales de los puntos en cada paso */
+      .step-pos-1 .step-dot {
+        top: 12%;
+      }
+
+      .step-pos-2 .step-dot {
+        top: 36%;
+      }
+
+      .step-pos-3 .step-dot {
+        top: 62%;
+      }
+
+      .step-pos-4 .step-dot {
+        top: 86%;
+      }
+
+      .step-progress-button {
+        position: relative;
+        border: none;
+        background: transparent;
+        color: rgba(191, 219, 254, 0.7);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        padding: 4px 10px 4px 24px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+      }
+
+      .step-progress-button::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        border: 2px solid rgba(191, 219, 254, 0.8);
+        background: #020617;
+      }
+
+      .step-progress-button.active {
+        background: rgba(37, 99, 235, 0.9);
+        color: #e5edff;
+        transform: translateX(4px);
+      }
+
+      .step-progress-button.active::before {
+        background: #e5edff;
+        border-color: #e5edff;
+      }
+
+      @media (max-width: 960px) {
+        .step-progress {
+          display: none;
+        }
+      }
+
+      .fade-in {
+        opacity: 0;
+        transform: translateY(10px);
+        transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Asegura que el contenido de los pasos siempre sea visible */
+      .step-stack .fade-in {
+        opacity: 1;
+        transform: none;
+      }
+
+      .scroll-hint {
+        position: fixed;
+        left: 50%;
+        bottom: 26px;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        color: rgba(226, 232, 255, 0.85);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        cursor: default;
+        opacity: 1;
+        transition: opacity 0.25s ease, transform 0.25s ease;
+        z-index: 25;
+        pointer-events: none;
+      }
+
+      .scroll-hint-arrow {
+        font-size: 18px;
+        animation: bounce-down 1.2s infinite;
+      }
+
+      .scroll-hint.hidden {
+        opacity: 0;
+        transform: translate(-50%, 6px);
+      }
+
+      @keyframes bounce-down {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(6px);
+        }
+      }
+
+      @media (max-width: 600px) {
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 16px;
+        }
+
+        .nav-cta {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .calendly-inline-widget-wrapper {
+          min-height: 300px;
+        }
+
+        .calendly-inline-widget {
+          height: 380px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="fade-in">
+        <div class="logo">
+          <div class="logo-mark"></div>
+          <div class="logo-text">
+            <div class="logo-name">Mashuman</div>
+            <div class="logo-tagline">Procesos claros. Resultados medibles.</div>
+          </div>
+        </div>
+        <div class="nav-cta">
+          <a href="#paso-uno" class="nav-link">Cómo funciona</a>
+          <button class="btn-primary" id="cta-hero">
+            <span class="icon">●</span>
+            <span>Agenda una llamada</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="scroll-hint" id="scroll-hint">
+        <span>Desplázate</span>
+        <span class="scroll-hint-arrow">↓</span>
+      </div>
+
+      <div class="step-progress" aria-hidden="true">
+        <button class="step-progress-button active" data-target="#paso-uno">
+          Paso uno
+        </button>
+        <button class="step-progress-button" data-target="#paso-dos">
+          Paso dos
+        </button>
+        <button class="step-progress-button" data-target="#paso-tres">
+          Paso tres
+        </button>
+        <button class="step-progress-button" data-target="#paso-cuatro">
+          Paso cuatro
+        </button>
+      </div>
+
+      <main>
+        <!-- HERO + CALENDLY SUPERIOR -->
+        <section class="section-snap fade-in">
+          <div class="hero-layout">
+            <div>
+              <div class="hero-kicker">
+                <span>Deja lo complicado con los profesionales</span>
+              </div>
+              <h1>
+                Tú quédate con los
+                <span class="highlight">resultados.</span>
+              </h1>
+              <p class="hero-subtitle">
+                Descubrimos tu punto de partida y abrimos la puerta a lo que
+                vas a alcanzar.
+              </p>
+              <div class="hero-actions">
+                <button class="btn-primary" id="cta-hero-secondary">
+                  <span class="icon">↳</span>
+                  <span>Reserva tu 1:1</span>
+                </button>
+                <div class="hero-secondary">
+                  <span class="hero-secondary-badge">30 min · sin costo</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="calendly-panel fade-in" id="calendly-panel-top">
+              <div class="calendly-inline-widget-wrapper">
+                <div
+                  class="calendly-inline-widget"
+                  data-url="https://calendly.com/giacomoheddle/new-meeting"
+                ></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- SECCIONES DE PASOS, CADA UNA A PANTALLA CASI COMPLETA -->
+        <div class="step-stack">
+          <section
+            id="paso-uno"
+            class="section-snap notebook-card fade-in"
+            aria-label="Paso uno"
+          >
+            <div class="notebook-lines" aria-hidden="true"></div>
+            <div class="notebook-inner">
+              <div class="steps">
+                <div class="steps-line" aria-hidden="true"></div>
+                <article class="step step-pos-1">
+                  <div class="step-dot"></div>
+                  <div class="step-label">Paso uno</div>
+                  <div class="step-title">Llamada 1 a 1</div>
+                  <div class="step-body">
+                    Conversamos 1 a 1 y definimos juntos los objetivos y las
+                    restricciones de tu situación.
+                  </div>
+                  <div class="step-tags">
+                    <span class="step-tag">Llamada 1 a 1</span>
+                    <span class="step-tag">Objetivos y límites</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="paso-dos"
+            class="section-snap notebook-card fade-in"
+            aria-label="Paso dos"
+          >
+            <div class="notebook-lines" aria-hidden="true"></div>
+            <div class="notebook-inner">
+              <div class="steps">
+                <div class="steps-line" aria-hidden="true"></div>
+                <article class="step step-pos-2">
+                  <div class="step-dot"></div>
+                  <div class="step-label">Paso dos</div>
+                  <div class="step-title">Escaneamos tu cuerpo</div>
+                  <div class="step-body">
+                    Escaneamos tu cuerpo para obtener todas las métricas
+                    necesarias y las digitalizamos para poder seguirlas de forma
+                    precisa.
+                  </div>
+                  <div class="step-tags">
+                    <span class="step-tag">Métricas</span>
+                    <span class="step-tag">Cuerpo</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="paso-tres"
+            class="section-snap notebook-card fade-in"
+            aria-label="Paso tres"
+          >
+            <div class="notebook-lines" aria-hidden="true"></div>
+            <div class="notebook-inner">
+              <div class="steps">
+                <div class="steps-line" aria-hidden="true"></div>
+                <article class="step step-pos-3">
+                  <div class="step-dot"></div>
+                  <div class="step-label">Paso tres</div>
+                  <div class="step-title">Seguimos el proceso</div>
+                  <div class="step-body">
+                    Seguimos el proceso con fidelidad y alcanzamos las metas que
+                    definimos al inicio.
+                  </div>
+                  <div class="step-tags">
+                    <span class="step-tag">Entrenamiento personal</span>
+                    <span class="step-tag">Fisioterapia</span>
+                    <span class="step-tag">Nutrición</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="paso-cuatro"
+            class="section-snap notebook-card fade-in"
+            aria-label="Paso cuatro"
+          >
+            <div class="notebook-lines" aria-hidden="true"></div>
+            <div class="notebook-inner">
+              <div class="steps">
+                <div class="steps-line" aria-hidden="true"></div>
+                <article class="step step-pos-4">
+                  <div class="step-dot"></div>
+                  <div class="step-label">Paso cuatro</div>
+                  <div class="step-title">Evaluamos y escalamos</div>
+                  <div class="step-body">
+                    Evaluamos el proceso, afinamos los detalles y abrimos el
+                    siguiente ciclo de mejora.
+                  </div>
+                  <div class="step-tags">
+                    <span class="step-tag">Iteramos</span>
+                    <span class="step-tag">Escalamos</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- CALENDLY INFERIOR -->
+        <section class="section-snap fade-in section-center">
+          <aside class="calendly-panel" id="calendly-panel-bottom">
+            <div>
+              <div class="calendly-heading">¿Listo para el siguiente paso?</div>
+              <div class="calendly-subcopy">
+                Después de revisar los pasos, agenda tu llamada para empezar a
+                ejecutarlos juntos.
+              </div>
+              <div class="calendly-note">
+                El mismo enlace, disponible también al final del recorrido.
+              </div>
+            </div>
+            <div class="calendly-inline-widget-wrapper">
+              <div
+                class="calendly-inline-widget"
+                data-url="https://calendly.com/giacomoheddle/new-meeting"
+              ></div>
+            </div>
+          </aside>
+        </section>
+      </main>
+
+      <footer>
+        <span>© 2024 Mashuman. Todos los derechos reservados.</span>
+        <span>
+          ¿Dudas?
+          <a href="https://mashuman.com/contacto/" target="_blank" rel="noreferrer"
+            >Contáctanos aquí</a
+          >
+        </span>
+      </footer>
+    </div>
+
+    <!-- Calendly embed script -->
+    <script
+      type="text/javascript"
+      src="https://assets.calendly.com/assets/external/widget.js"
+      async
+    ></script>
+
+    <script>
+      // Intersección para animaciones de entrada
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.16 }
+      );
+
+      document.querySelectorAll(".fade-in").forEach((el) => observer.observe(el));
+
+      // CTAs que hacen scroll suave a los bloques de Calendly
+      const calendlyTop = document.getElementById("calendly-panel-top");
+      const calendlyBottom = document.getElementById("calendly-panel-bottom");
+      const heroCtas = [
+        document.getElementById("cta-hero"),
+        document.getElementById("cta-hero-secondary"),
+      ];
+
+      heroCtas.forEach((btn) => {
+        if (!btn) return;
+        btn.addEventListener("click", () => {
+          // Si estamos cerca del inicio, enfocamos el Calendly superior;
+          // si el usuario ya ha hecho scroll, usamos el inferior.
+          const scrollTop =
+            window.pageYOffset || document.documentElement.scrollTop;
+          const target =
+            scrollTop < 120 && calendlyTop ? calendlyTop : calendlyBottom;
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        });
+      });
+
+      // Progreso lateral de pasos
+      const stepSections = [
+        { id: "paso-uno", index: 0 },
+        { id: "paso-dos", index: 1 },
+        { id: "paso-tres", index: 2 },
+        { id: "paso-cuatro", index: 3 },
+      ];
+
+      const stepButtons = Array.from(
+        document.querySelectorAll(".step-progress-button")
+      );
+
+      // Clic en los botones laterales
+      stepButtons.forEach((btn) => {
+        const targetSelector = btn.getAttribute("data-target");
+        const targetEl = targetSelector
+          ? document.querySelector(targetSelector)
+          : null;
+        if (!targetEl) return;
+
+        btn.addEventListener("click", () => {
+          targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      // Sincronizar el botón activo con el scroll
+      const stepObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const sectionId = entry.target.id;
+            const config = stepSections.find((s) => s.id === sectionId);
+            if (!config) return;
+
+            stepButtons.forEach((btn) => btn.classList.remove("active"));
+            const activeBtn = stepButtons[config.index];
+            if (activeBtn) {
+              activeBtn.classList.add("active");
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      stepSections.forEach((s) => {
+        const el = document.getElementById(s.id);
+        if (el) stepObserver.observe(el);
+      });
+
+      // Mostrar el sidebar de pasos solo cuando llegamos al primer paso
+      const stepProgressEl = document.querySelector(".step-progress");
+      const pasoUnoEl = document.getElementById("paso-uno");
+
+      if (stepProgressEl && pasoUnoEl) {
+        const showSidebarObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                stepProgressEl.classList.add("visible");
+              }
+            });
+          },
+          { threshold: 0.35 }
+        );
+
+        showSidebarObserver.observe(pasoUnoEl);
+      }
+
+      // Flecha de scroll que desaparece al empezar a bajar
+      const scrollHintEl = document.getElementById("scroll-hint");
+      if (scrollHintEl) {
+        const toggleScrollHint = () => {
+          const scrollTop =
+            window.pageYOffset || document.documentElement.scrollTop;
+          if (scrollTop > 40) {
+            scrollHintEl.classList.add("hidden");
+          } else {
+            scrollHintEl.classList.remove("hidden");
+          }
+        };
+
+        toggleScrollHint();
+        window.addEventListener("scroll", toggleScrollHint, { passive: true });
+      }
+    </script>
+  </body>
+  </html>
+
